@@ -6,6 +6,16 @@
 
 </div>
 
+PyTorch implementation of the following papers:
+
+> **Clinical knowledge-guided attention for gait-based adult spinal deformity assessment from monocular video**  
+> Kaixu Chen, Tomoyuki Asada, Kousei Miura, Hideki Kadone, Naoya Kikuchi, Yasuhiro Homma, Masashi Yamazaki, Itaru Kitahara, Yoshihiro Kuroda  
+> *Journal of Medical Imaging*, 13(5), 054002 (2026). [doi:10.1117/1.JMI.13.5.054002](https://doi.org/10.1117/1.JMI.13.5.054002)
+
+> **A clinical knowledge-guided attention framework for gait-based adult spinal deformity diagnosis**  
+> Kaixu Chen, Tomoyuki Asada, Kousei Miura, Hideki Kadone, Kotaro Sakashita, Takahiro Sunami, Masashi Yamazaki, Yoshihiro Kuroda, Itaru Kitahara  
+> *Proceedings of SPIE* 13925, Medical Imaging 2026: Image Processing, 256–261 (2026). [doi:10.1117/12.3083822](https://doi.org/10.1117/12.3083822)
+
 ---
 
 ## 🧠 Overview
@@ -96,15 +106,32 @@ python trainers/eval.py --config configs/train_fusion.yaml
 
 ## 📄 Citation
 
-If you find this repository helpful, please cite:
+If you find this repository helpful, please cite the published papers:
 
 ```bibtex
-@inproceedings{chen2025clinicalgait,
-  title={A Clinical Knowledge-Guided Attention Framework for Gait-Based Adult Spinal Deformity Diagnosis},
-  author={Chen, Kaixu and Asada, Tomoyuki and Miura, Kousei and Yamazaki, Masashi and Ienaga, Naoto and Kuroda, Yoshihiro and Kitahara, Itaru},
-  booktitle={Proceedings of SPIE Medical Imaging},
-  year={2025},
-  organization={SPIE}
+@article{chen2026clinicalknowledge,
+  title   = {Clinical knowledge-guided attention for gait-based adult spinal deformity assessment from monocular video},
+  author  = {Chen, Kaixu and Asada, Tomoyuki and Miura, Kousei and Kadone, Hideki and Kikuchi, Naoya and Homma, Yasuhiro and Yamazaki, Masashi and Kitahara, Itaru and Kuroda, Yoshihiro},
+  journal = {Journal of Medical Imaging},
+  year    = {2026},
+  volume  = {13},
+  number  = {5},
+  pages   = {054002},
+  doi     = {10.1117/1.JMI.13.5.054002},
+  url     = {https://doi.org/10.1117/1.JMI.13.5.054002}
+}
+
+@inproceedings{chen2026clinicalgait,
+  title     = {A clinical knowledge-guided attention framework for gait-based adult spinal deformity diagnosis},
+  author    = {Chen, Kaixu and Asada, Tomoyuki and Miura, Kousei and Kadone, Hideki and Sakashita, Kotaro and Sunami, Takahiro and Yamazaki, Masashi and Kuroda, Yoshihiro and Kitahara, Itaru},
+  booktitle = {Medical Imaging 2026: Image Processing},
+  series    = {Proceedings of SPIE},
+  volume    = {13925},
+  pages     = {256--261},
+  year      = {2026},
+  publisher = {SPIE},
+  doi       = {10.1117/12.3083822},
+  url       = {https://doi.org/10.1117/12.3083822}
 }
 ```
 
