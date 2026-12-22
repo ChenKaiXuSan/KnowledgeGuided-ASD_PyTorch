@@ -37,15 +37,19 @@ This repository presents a **knowledge-guided gait analysis framework** for the 
 
 ```
 KnowledgeGuided-ASD_PyTorch/
-👉 configs/                # Configuration YAMLs
-👉 data/                   # Dataset interfaces
-👉 models/                 # Attention, CNN, 3D CNN, Fusion modules
-👉 trainers/               # Training and evaluation logic
-👉 utils/                  # Utility scripts
-👉 attention_maps/         # Priors and Gaussian heatmaps
-👉 scripts/                # Bash automation scripts
-👉 requirements.txt        # Python requirements
-👉 README.md
+├── configs/                   # Hydra configs (config.yaml is used for training)
+├── project/
+│   ├── main.py                # Entry point: K-fold training and testing
+│   ├── cross_validation.py    # Fold definition and class re-sampling
+│   ├── dataloader/            # Data module; med_attn_map.py builds the attention maps
+│   ├── models/                # 3D CNN backbone and attention map fusion
+│   ├── trainer/               # PyTorch Lightning modules
+│   └── utils/                 # Helper functions
+├── prepare_skeleton_dataset/  # YOLOv8 pose and gait cycle preprocessing
+├── analysis/                  # Result analysis notebooks
+├── pegasus/                   # Job scripts for the Pegasus cluster
+├── tests/
+└── requirements.txt
 ```
 
 ---
@@ -60,29 +64,42 @@ cd KnowledgeGuided-ASD_PyTorch
 pip install -r requirements.txt
 ```
 
-### 2. Prepare Attention Maps
+Download the Kinetics pre-trained SlowR50 weights:
 
 ```bash
-python scripts/generate_attention_maps.py --config configs/roi.yaml
+mkdir -p checkpoints
+wget -O checkpoints/SLOW_8x8_R50.pyth https://dl.fbaipublicfiles.com/pytorchvideo/model_zoo/kinetics/SLOW_8x8_R50.pyth
 ```
 
-This uses pose keypoints and clinical priors to generate Gaussian-weighted attention heatmaps.
+### 2. Prepare the Data
 
-### 3. Train Model
+The paths are set in `configs/config.yaml`. With the default settings, `data.root_path` should contain:
+
+```
+<data.root_path>/
+├── segmentation_dataset_512/  # Cropped walking videos
+└── pose_attn_map_dataset/
+    ├── json_mix/              # Per-video annotation files, grouped by disease
+    ├── seg_skeleton_pkl/      # Pose keypoints
+    ├── doctor_result/         # Clinician annotations (doctor1.csv, doctor2.csv)
+    └── index_mapping/         # Cross-validation splits, created on the first run
+```
+
+The attention maps do not need to be generated in advance. `project/dataloader/med_attn_map.py` builds them from the pose keypoints and the clinician annotations when each video is loaded.
+
+### 3. Train and Evaluate
 
 ```bash
-python trainers/train.py --config configs/train_fusion.yaml
+python -m project.main data.root_path=/path/to/data model.fuse_method=add train.fold=5
 ```
 
-### 4. Evaluate Model
+Each fold is trained and then tested with its best checkpoint in the same run. Logs and checkpoints are written to `logs/`.
 
-```bash
-python trainers/eval.py --config configs/train_fusion.yaml
-```
+Set `model.fuse_method` to choose how the attention map is fused with the video: `add`, `mul`, `concat`, `avg`, `late`, or `none` (RGB only).
 
 ---
 
-## 🧪tase
+## 🧪 Dataset
 
 * 🎥 **Video**: 1920×1080, 30 FPS, walking videos (10m indoor path)
 * 👨‍⚕️ **Subjects**: 81 participants (ASD, DHS, LCS, HipOA)
